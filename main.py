@@ -4,6 +4,7 @@ from classes.Cell import PlayerBoardCell, MainBoardCell
 from classes.Colors import Color
 from classes.Game import Game
 import pygame
+import time
 
 
 if __name__ == '__main__':
@@ -63,9 +64,6 @@ if __name__ == '__main__':
                     else:
                         clicked_cell.rotate_card(game.screen)
 
-
-
-
                 
         # Clear the screen.
         screen.fill(Constants.BACKGROUND_COLOR)  # A dark background.
@@ -77,6 +75,11 @@ if __name__ == '__main__':
         pygame.display.flip()
         # Cap the framerate.
         clock.tick(60)
+
+        if not game.active_player.is_initial_action and not game.is_resolving_card and not game.is_revealing and not game.is_swapping_cards and not game.is_swapping_stones:
+            print("end turn")
+            time.sleep(1)
+            game.end_turn()
 
     pygame.quit()
 

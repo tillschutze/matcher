@@ -34,6 +34,7 @@ class Game:
 
     def end_turn(self):
         self.active_index = (self.active_index + 1) % len(self.players)
+        self.active_player.is_initial_action = True
 
     def draw(self, screen):
         self.board.draw_board(screen)
@@ -73,6 +74,7 @@ class Game:
                 self.board.generate_pattern_list()
                 self.is_swapping_stones = False
                 self.stone_swap_state = None
+                self.active_player.is_initial_action = False
 
     def start_swapping_card(self):
         self.is_swapping_cards = True
@@ -104,6 +106,7 @@ class Game:
                 self.board.generate_pattern_list()
                 self.is_swapping_cards = False
                 self.card_swap_state = None
+                self.active_player.is_initial_action = False
 
     def start_reveal(self):
         self.is_revealing = True
@@ -115,6 +118,7 @@ class Game:
             if cell.row == clicked_cell.row and cell.col == clicked_cell.col -1 and (not cell.card or cell.card.isFaceUp):
                 clicked_cell.card.flip()
                 self.is_revealing = False
+                self.active_player.is_initial_action = False
             else: continue
 
     def start_resolving_card(self):
@@ -122,11 +126,21 @@ class Game:
 
     def handle_resolving_card(self, clicked_cell: PlayerBoardCell):
         if clicked_cell.card.isFaceUp and clicked_cell.card.highlight:
-            clicked_cell.card = None
             self.is_resolving_card = False
+            self.active_player.is_initial_action = False
+            action = clicked_cell.action
+            clicked_cell.card = None
+
+            print(action)
+            if action == 'swap cards': self.is_swapping_cards = True
+            elif action == 'swap stones': self.is_swapping_stones = True
+            elif action == 'reveal': self.is_revealing = True
+            elif action == 'resolve': self.is_resolving_card = True
+
 
     def find_matching_patterns(self):
         cells: List[PlayerBoardCell] = self.active_player.player_board.cells
+        self.active_player.has_matching_pattern = False
         for cell in cells:
             if not cell.card or not cell.card.isFaceUp:
                 continue
@@ -144,4 +158,5 @@ class Game:
 
             for rotation in rotations:
                 if rotation in self.board.patterns:
+                    self.active_player.has_matching_pattern = True
                     cell.card.highlight = True

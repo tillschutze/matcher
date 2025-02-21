@@ -104,7 +104,11 @@ class PlayerBoard(Board[PlayerBoardCell]):
         self.create_cells()
 
     def create_cell(self, rect, row, col) -> PlayerBoardCell:
-        return PlayerBoardCell(rect, row, col, 'swap', self.deck.draw(), 1)
+        action = 'swap stones'
+        if row == 1: action = 'reveal'
+        elif row == 2: action = 'swap cards'
+        elif row == 3: action = 'resolve'
+        return PlayerBoardCell(rect, row, col, action, self.deck.draw(), 1)
     
     def draw_board(self, screen):
         for i, cell in enumerate(self.cells):
