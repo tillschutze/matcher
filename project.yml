@@ -1,0 +1,35 @@
+# Project manifest — read by the projects hub dashboard.
+# Links only. NEVER put passwords, API keys or tokens in this file.
+
+name: matcher
+description: Python implementation of a board game prototype
+status: paused             # building | live | paused | archived
+started: 2025-02-02
+
+links:
+  repo: https://github.com/tillschutze/matcher
+  prod:                    # live URL
+  staging:                 # preview/staging URL
+  docs:                    # optional: Figma, Notion, design files, etc.
+
+# One entry per external service (hosting, DB, API, storage, domain, email, analytics, ...)
+services: []
+#  - name: Hosting
+#    provider: Vercel
+#    url: https://vercel.com/<team>/<project>
+#    plan: Hobby
+#    cost_chf_month: 0
+#  - name: Database
+#    provider: Supabase
+#    url: https://supabase.com/dashboard/project/<id>
+#    plan: Free
+#    cost_chf_month: 0
+#  - name: Domain
+#    provider: Infomaniak
+#    url: https://manager.infomaniak.com/
+#    renews: 2027-11-01
+#    cost_chf_year: 15
+
+# Where secrets live (location only, not the values)
+secrets:
+  location:                # e.g. "Vercel env vars + 1Password vault 'Projects'"
